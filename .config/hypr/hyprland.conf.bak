@@ -1,0 +1,46 @@
+# Основные клавиши (SUPER — это кнопка Windows)
+$mainMod = SUPER
+
+# Настройки клавиатуры и раскладки
+input {
+    kb_layout = us,ru
+    follow_mouse = 1
+    sensitivity = 0
+}
+
+# Внешний вид (дефолтные рамки и анимации)
+general {
+    gaps_in = 5
+    gaps_out = 10
+    border_size = 2
+    col.active_border = rgba(33ccffee) rgba(00ff99ee) 45deg
+    col.inactive_border = rgba(595959aa)
+    layout = dwindle
+}
+
+decoration {
+    rounding = 10
+}
+
+# Твои горячие клавиши
+bind = $mainMod, Q, exec, kitty
+bind = $mainMod, C, killactive, 
+bind = $mainMod, M, exit, 
+bind = $mainMod, E, exec, dolphin
+bind = $mainMod, V, togglefloating, 
+bind = $mainMod, R, exec, wofi --show drun
+bind = $mainMod, F, fullscreen
+
+# Управление окнами (перемещение и фокус мышкой)
+bindm = $mainMod, mouse:272, movewindow
+bindm = $mainMod, mouse:273, resizewindow
+
+# Скриншоты на клавишу Print Screen (grim и slurp мы ставили на прошлом шаге)
+bind = , Print, exec, grim -g "$(slurp)" - | wl-copy && wl-paste > ~/Pictures/Screenshot_$(date +'%Y-%m-%d_%H-%M-%S').png
+device {
+    name = all
+    kb_layout = us,ru
+    kb_options = grp:caps_toggle
+}
+bind = SUPER, space, exec, hyprctl switchxkblayout all next
+
