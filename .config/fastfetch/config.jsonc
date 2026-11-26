@@ -132,20 +132,20 @@
       "type": "command",
       "key": " › OS Age",
       "keyColor": "magenta",
-      "text": "echo \"$(($(date +%s) - $(stat -c %X /etc/hostname))) / 86400\" | bc",
-      "format": "{} days"
+      "text": "birth=$(stat -c %W /); [ \"$birth\" -eq 0 ] && birth=$(stat -c %Y /etc/hostname); echo $(( ($(date +%s) - birth) / 86400 ))",
+      "format": "{1} days"
     },
     {
       "type": "uptime",
       "key": " › Uptime",
       "keyColor": "magenta",
-      "format": "{2} mins"
+      "format": "{?days}{days}d {?}{?hours}{hours}h {?}{minutes}m"
     },
     {
       "type": "datetime",
       "key": " › DateTime",
       "keyColor": "magenta",
-      "format": "%Y-%m-%d %H:%M:%S"
+      "format": "{year}-{month}-{day} {hour}:{minute}:{second}"
     },
     {
       "type": "custom",

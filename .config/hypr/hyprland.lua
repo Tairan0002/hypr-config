@@ -52,8 +52,9 @@ local menu        = "rofi -show drun"
 hl.on("hyprland.start", function () 
   hl.exec_cmd(terminal)
   hl.exec_cmd("nm-applet")
-  hl.exec_cmd("waybar & awww-daemon & firefox & swaync")
+  hl.exec_cmd("waybar & firefox & swaync")
   hl.exec_cmd("systemctl --user start hyprpolkitagent")
+  hl.dsp.exec_cmd("mpvpaper -f -p -o 'no-audio loop hwdec=vaapi' '*' /home/tairan/Downloads/rei-winter-snow-neon-genesis-evangelion-moewalls-com.mp4")
 end)
 -------------------------------
 ---- ENVIRONMENT VARIABLES ----
