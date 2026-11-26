@@ -36,7 +36,7 @@ hl.monitor({
 
 -- Set programs that you use
 local terminal    = "kitty"
-local fileManager = "dolphin"
+local fileManager = terminal .. " -e yazi"
 local menu        = "rofi -show drun"
 
 
@@ -63,7 +63,14 @@ end)
 
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
-
+hl.env("MOZ_ENABLE_WAYLAND","1")
+hl.config({
+    cursor = {
+        no_hardware_cursors = true,
+        -- Если проблема связана с форматом hyprcursor, раскомментируйте строку ниже:
+        -- enable_hyprcursor = false,
+    }
+})
 
 -----------------------
 ----- PERMISSIONS -----
@@ -94,7 +101,7 @@ hl.config({
         gaps_in  = 5,
         gaps_out = 20,
 
-        border_size = 2,
+        border_size = 1,
 
         col = {
             active_border   = { colors = {"rgba(33ccffee)", "rgba(00ff99ee)"}, angle = 45 },
@@ -127,7 +134,7 @@ hl.config({
 
         blur = {
             enabled   = true,
-            size      = 3,
+            size      = 5,
             passes    = 1,
             vibrancy  = 0.1696,
         },
@@ -227,7 +234,7 @@ hl.config({
     },
 })
 
-
+ 
 ---------------
 ---- INPUT ----
 ---------------
@@ -284,13 +291,10 @@ hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))
 hl.bind(mainMod .. " + right", hl.dsp.focus({ direction = "right" }))
 hl.bind(mainMod .. " + up",    hl.dsp.focus({ direction = "up" }))
 hl.bind(mainMod .. " + down",  hl.dsp.focus({ direction = "down" }))
--- Скриншот выделенной области (в файл и буфер) по клавише Print
-hl.bind("Print", hl.dsp.exec_cmd('grim -g "$(slurp)" - | wl-copy && wl-paste > ~/Pictures/Screenshots/Screenshot_$(date +%Y%m%d_%H%M%S).png'))
-
--- Блокировка экрана по SUPER + L
+hl.bind("Print", hl.dsp.exec_cmd('mkdir -p ~/Pictures/Screenshots && grim -g "$(slurp)" - | tee ~/Pictures/Screenshots/Screenshot_$(date +%Y%m%d_%H%M%S).png | wl-copy'))
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
-
--- Центр уведомлений swaync по SUPER + N
+hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen(0))
+hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(terminal .. " -e bluetui"))
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("swaync-client -t -sw"))
 -- Switch workspaces with mainMod + [0-9]
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]
@@ -374,4 +378,27 @@ hl.window_rule({
 
     move  = "20 monitor_h-120",
     float = true,
+
+-- Фикс для wlogout, чтобы он не сдвигал Waybar
+hl.window_rule({
+    name  = "wlogout-fullscreen",
+    match = { class = "wlogout" },
+
+    float      = true,
+    fullscreen = true,
+})
+
+})
+hl.layer_rule({
+    name  = "wlogout-blur",
+    match = { namespace = "wlogout" },
+
+    blur  = true,
+})
+hl.window_rule({
+    name  = "galculator-float",
+    match = { class = "galculator" },
+
+    float = true,
+    size  = "400 500",
 })
