@@ -49,12 +49,13 @@ local menu        = "rofi -show drun"
 -- Autostart necessary processes (like notifications daemons, status bars, etc.)
 -- Or execute your favorite apps at launch like this:
 
-hl.on("hyprland.start", function () 
-  hl.exec_cmd(terminal)
-  hl.exec_cmd("nm-applet")
-  hl.exec_cmd("waybar & firefox & swaync")
-  hl.exec_cmd("systemctl --user start hyprpolkitagent")
-  hl.dsp.exec_cmd("mpvpaper -f -p -o 'no-audio loop hwdec=vaapi' '*' /home/tairan/Downloads/rei-winter-snow-neon-genesis-evangelion-moewalls-com.mp4")
+hl.on("hyprland.start", function ()
+    hl.exec_cmd(terminal)
+    hl.exec_cmd("nm-applet")
+    hl.exec_cmd("waybar & firefox & swaync")
+    hl.exec_cmd("systemctl --user start hyprpolkitagent")
+    hl.exec_cmd("hyprctl setcursor Bibata-Modern-Ice 24")
+    hl.exec_cmd("mpvpaper -f -p -o 'no-audio loop hwdec=vaapi' '*' /home/tairan/Downloads/rei-winter-snow-neon-genesis-evangelion-moewalls-com.mp4")
 end)
 -------------------------------
 ---- ENVIRONMENT VARIABLES ----
@@ -62,9 +63,12 @@ end)
 
 -- See https://wiki.hypr.land/configuring/core/environment-variables/
 
+hl.env("XCURSOR_THEME", "Bibata-Modern-Ice")
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
+hl.env("HYPRCURSOR_THEME", "Bibata-Modern-Ice")
 hl.env("MOZ_ENABLE_WAYLAND","1")
+
 hl.config({
     cursor = {
         no_hardware_cursors = true,

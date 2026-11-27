@@ -1,0 +1,56 @@
+* {
+    background-image: none;
+    box-shadow: none;
+    font-family: "JetBrainsMono Nerd Font", Roboto, sans-serif;
+    font-size: 16px;
+}
+
+window {
+    background-color: rgba(18, 22, 29, 0.72);
+}
+
+button {
+    border-radius: 24px;
+    border-color: rgba(177, 195, 222, 0.25);
+    text-decoration-color: #b1c3de;
+    color: #b1c3de;
+    background-color: rgba(76, 91, 117, 0.75);
+    border-style: solid;
+    border-width: 1px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 25%;
+    margin: 14px;
+    transition: all 0.2s ease-in-out;
+}
+
+button:focus, button:active, button:hover {
+    background-color: rgba(57, 166, 168, 0.85);
+    border-color: #b1c3de;
+    color: #b1c3de;
+    outline-style: none;
+}
+
+#lock {
+    background-image: image(url("/home/tairan/.config/wlogout/icons/lock.png"));
+}
+
+#logout {
+    background-image: image(url("/home/tairan/.config/wlogout/icons/logout.png"));
+}
+
+#suspend {
+    background-image: image(url("/home/tairan/.config/wlogout/icons/suspend.png"));
+}
+
+#hibernate {
+    background-image: image(url("/home/tairan/.config/wlogout/icons/hibernate.png"));
+}
+
+#shutdown {
+    background-image: image(url("/home/tairan/.config/wlogout/icons/shutdown.png"));
+}
+
+#reboot {
+    background-image: image(url("/home/tairan/.config/wlogout/icons/reboot.png"));
+}
